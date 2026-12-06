@@ -43,7 +43,7 @@ jobs:
       - name: Shellcheck
         run: >
           uvx --from shellcheck-py==${{ env.SHELLCHECK_VERSION }}
-          shellcheck sync-installable-skills.sh scripts/check.sh
+          shellcheck sync-installable-skills.sh uninstall-installable-skills.sh scripts/check.sh
 
   prose:
     name: Docs and spelling

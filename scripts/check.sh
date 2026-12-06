@@ -71,7 +71,7 @@ group_lint() {
   check "ruff format" uvx "ruff@$RUFF_VERSION" format --check .
   check "yamllint" uvx "yamllint@$YAMLLINT_VERSION" --strict .
   check "shellcheck" uvx --from "shellcheck-py==$SHELLCHECK_VERSION" \
-    shellcheck sync-installable-skills.sh scripts/check.sh
+    shellcheck sync-installable-skills.sh uninstall-installable-skills.sh scripts/check.sh
 }
 
 # The npm tools declare a minimum Node in "engines". A local Node newer than

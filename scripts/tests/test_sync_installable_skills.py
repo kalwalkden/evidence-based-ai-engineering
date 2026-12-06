@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[2] / "sync-installable-skills.sh"
+UNINSTALL_SCRIPT = SCRIPT.with_name("uninstall-installable-skills.sh")
 
 
 class SyncInstallableSkillsTests(unittest.TestCase):
@@ -166,3 +167,39 @@ class SyncInstallableSkillsTests(unittest.TestCase):
         self.assertEqual(
             {f"{destination}\talpha" for destination in self.destinations}, self.entries()
         )
+
+    def test_uninstall_removes_only_checkout_links(self) -> None:
+        uninstall_script = self.checkout / UNINSTALL_SCRIPT.name
+        shutil.copy2(UNINSTALL_SCRIPT, uninstall_script)
+        self.sync()
+        (self.checkout / "installable-skills.txt").unlink()
+        shutil.rmtree(self.checkout / "beta")
+
+        cursor = self.destinations[2]
+        (cursor / "alpha").unlink()
+        (cursor / "alpha").symlink_to(
+            self.checkout.with_name(f"{self.checkout.name} other") / "alpha"
+        )
+        (cursor / "file").write_text("keep")
+        (cursor / "directory").mkdir()
+        (cursor / "escaped").symlink_to(self.checkout / ".." / "other" / "alpha")
+        (cursor / ".retired").symlink_to(self.checkout / "missing")
+        before = self.snapshot()
+        command = [str(uninstall_script)]
+
+        preview = subprocess.run(
+            [*command, "--dry-run"], env=self.env, capture_output=True, text=True, check=True
+        )
+        self.assertIn(f"Would remove skill link: {cursor / '.retired'}", preview.stdout)
+        self.assertEqual(before, self.snapshot())
+
+        owned_links = [dest / "beta" for dest in self.destinations]
+        owned_links += [dest / "alpha" for dest in self.destinations[:2]]
+        owned_links += [cursor / ".retired"]
+        for link in owned_links:
+            del before[str(link.relative_to(self.root))]
+
+        subprocess.run(command, env=self.env, capture_output=True, check=True)
+        self.assertEqual(before, self.snapshot())
+        subprocess.run(command, env=self.env, capture_output=True, check=True)
+        self.assertEqual(before, self.snapshot())

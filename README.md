@@ -143,6 +143,13 @@ Installation makes the skill files available locally. Orchestration workflows st
 worker and model-selection capabilities declared in their skills; installation alone does not
 guarantee those capabilities in every runtime.
 
+### Uninstall
+
+From the checkout you installed, preview the symlinks with
+`./uninstall-installable-skills.sh --dry-run`. Run `./uninstall-installable-skills.sh` to remove
+that checkout's skill links from Codex, Claude Code, and Cursor. The script preserves the checkout,
+regular files, directories, and links to other checkouts.
+
 ## Choose your workflow
 
 Pick the smallest one that fits.
