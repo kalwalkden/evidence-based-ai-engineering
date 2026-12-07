@@ -1,3 +1,25 @@
+## Project retirement
+
+I'm retiring the Evidence-Based AI Engineering Toolkit. It solved a real problem, and it solved
+it well. The models I was using six months ago needed the structure of a detailed, spec-driven
+workflow to turn intent into changes I could verify.
+
+For much of my work today, I can state the intent and constraints, define how I'll verify the
+result, and let the model handle the implementation details. Better models have made this
+framework's heavier process unnecessary for that work. Some code still needs to be written by
+hand, reviewed by people, and tested more thoroughly than current models can manage on their own.
+
+For guidance on working with today's models, I recommend
+[Anthropic's playbook for the AI-native software development lifecycle][playbook].
+
+If you've installed the toolkit, I've included an uninstall script for its skill links. See
+[Uninstall](#uninstall) for the commands. I'll continue to support the toolkit as long as people
+are interested in using it.
+
+[playbook]: https://claude.com/resources/articles/the-ai-native-sdlc-playbook
+
+---
+
 <p align="center">
   <img src="assets/banner.svg" alt="Evidence-Based AI Engineering Toolkit" width="100%">
 </p>
